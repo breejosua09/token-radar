@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERISCOPE — Implied-value-first token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <span class="mark" aria-hidden="true">&#9673;</span>
+      <span class="brand">PERISCOPE</span>
+      <span class="tag">Implied-value-first token launch radar</span>
+    </div>
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede">Every protocol in the snapshot that records no token, ranked by what its
+    launch would be worth if its record stayed as it is &mdash; with the concrete
+    steps to farm each one. No guesses about <em>whether</em> a token launches:
+    the value follows from the snapshot&rsquo;s own figures.</p>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="method" aria-label="How the value is worked out">
+    <h2>How the implied value is worked out</h2>
+    <ol class="methodsteps">
+      <li><strong>Start from size.</strong> A protocol&rsquo;s TVL is what a launch
+      would price off: the bigger the protocol, the bigger the token it could support.</li>
+      <li><strong>Price it like its traded peers.</strong> The base multiple is the
+      category&rsquo;s median market-cap-per-TVL, shrunk toward the global median
+      0.246 and clamped to 0.10&ndash;0.55.</li>
+      <li><strong>Adjust for momentum and tenure.</strong> Seven-day TVL change
+      moves the multiple; a longer track record with no token yet lifts it,
+      capped at three years.</li>
+    </ol>
+    <p class="fineprint">Implied value is this entry&rsquo;s own estimate, never a
+    prediction that a token launches, and never make.fun&rsquo;s claim. A protocol
+    that <em>records</em> no token may still have one its DefiLlama record does
+    not carry.</p>
+  </section>
+
+  <section class="stats" id="stats" aria-label="Board totals"></section>
+
+  <section class="controls" aria-label="Filter and sort the board">
+    <label class="ctl search">
+      <span>Search</span>
+      <input id="q" type="search" placeholder="Name, slug, category or chain&hellip;" autocomplete="off">
+    </label>
+    <label class="ctl">
+      <span>Category</span>
+      <select id="category"></select>
+    </label>
+    <label class="ctl">
+      <span>Token status</span>
+      <select id="status">
+        <option value="all">All rows</option>
+        <option value="pretoken">Records no token</option>
+        <option value="traded">Token already traded</option>
+      </select>
+    </label>
+    <label class="ctl check">
+      <input id="watchlist" type="checkbox">
+      <span>Watchlist only (40)</span>
+    </label>
+    <label class="ctl">
+      <span>Sort by</span>
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7-day change</option>
+        <option value="age">Age</option>
+        <option value="name">Name A&ndash;Z</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="count" id="count" role="status"></p>
+  <div id="view"></div>
+</main>
+
+<footer class="wrap">
+  <p id="source"></p>
+  <p class="fineprint">Farm plans are starting points from the snapshot&rsquo;s
+  figures: check the protocol&rsquo;s own pages before moving funds, never sign
+  an approval you did not ask for, and treat every step&rsquo;s cost and time as
+  the plan states them. PERISCOPE model periscope-v1.</p>
+</footer>
+
+<noscript><p class="wrap noscript">This radar needs JavaScript: the board is
+rendered from the snapshot data beside this page.</p></noscript>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
